@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BUA · Invitación</title>
 <meta name="robots" content="noindex, nofollow">
-<meta property="og:title" content="Buah. ¿Esto qué es?">
+<meta property="og:title" content="BUA. ¿Esto qué es?">
 <meta property="og:description" content="Una invitación de BUA.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,6 +51,7 @@ body{font:17px/1.6 var(--mono);overflow-x:clip;-webkit-font-smoothing:antialiase
 
 .skip{position:fixed;right:max(4vw,14px);bottom:max(4vw,14px);background:none;border:0;font:15px var(--mono);color:var(--soft);padding:12px;cursor:pointer;z-index:11}
 .bar{position:fixed;left:0;bottom:0;height:3px;background:var(--ink);width:0;transition:width .4s ease;z-index:11}
+.inlogo{display:block;width:min(46vw,260px);background:var(--c1);animation:tint 1.5s steps(1,end) infinite}
 .hint{position:fixed;left:max(4vw,14px);bottom:max(4vw,14px);font:13px var(--mono);color:var(--soft);padding:12px 0;z-index:11}
 </style>
 <div class="stage gone" id="story" role="region" aria-label="Invitación" aria-live="polite">
@@ -170,7 +171,7 @@ const MENU = [ /* menú de ejemplo: se sustituye por el vuestro */
   {d:"Naranja, chocolate y aceite", t:"Postre del chef.", a:"Lácteos, soja"}
 ];
 const PHRASES = [
-  {t:"Buah.", paint:1},
+  {t:"BUA."},
   {t:"¿Esto qué es?"},
   {t:"{N}te invitamos a una cena privada.", long:1},
   {t:"Con chef de autor."},
@@ -181,9 +182,9 @@ const PHRASES = [
   {t:"Y la persona que se siente a tu lado, también.", long:1},
   {t:"Atrévete a salir de tu zona de confort.", long:1},
   {t:"Confía en nosotros."},
-  {t:"Buah.", paint:1},
+  {t:"", logo:1},
   {t:"¿Quiénes somos?"},
-  {t:"¿Quiénes seremos?", paint:1}
+  {t:"¿Quiénes seremos?"}
 ];
 /* ===================== */
 
@@ -216,11 +217,12 @@ function show(n) {
   const p = PHRASES[n];
   ph.classList.remove("on");
   setTimeout(() => {
-    ph.textContent = textOf(p);
-    ph.className = "phrase" + (p.long ? " long" : "") + (p.paint ? " paint" : "");
+    if (p.logo) { ph.innerHTML = '<span class="logo inlogo" role="img" aria-label="BUA"></span>'; }
+    else ph.textContent = textOf(p);
+    ph.className = "phrase" + (p.long ? " long" : "");
     requestAnimationFrame(() => ph.classList.add("on"));
     bar.style.width = ((n + 1) / PHRASES.length * 100) + "%";
-    timer = setTimeout(() => show(n + 1), holdFor(ph.textContent) + 450);
+    timer = setTimeout(() => show(n + 1), (p.logo ? 2200 : holdFor(ph.textContent)) + 450);
   }, n === 0 ? 0 : 420);
 }
 
