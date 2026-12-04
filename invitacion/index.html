@@ -137,6 +137,7 @@ textarea{min-height:96px;resize:vertical}
       </div>
       <label>Tu email o teléfono<input type="text" id="f-contact" autocomplete="email" placeholder="Para enviarte la ubicación"></label>
       <label>Alergias, intolerancias o algo que debamos saber<textarea id="f-notes" placeholder="Nada / sin gluten / vegetariana…"></textarea></label>
+      <input type="text" id="f-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
       <p class="err" id="err" role="alert" hidden></p>
       <button class="go paint" type="submit" id="send">Confirmar asistencia</button>
     </form>
@@ -168,7 +169,7 @@ footer .logo{width:150px;margin:0 auto 10px}
 <script>
 {
 /* ====== AJUSTES ====== */
-const FORM = ""; /* dirección del formulario de Formspree, p. ej. "https://formspree.io/f/abcdwxyz" */
+const FORM = ""; /* dirección de la aplicación web de Google (Apps Script), termina en /exec */
 const MENU = [ /* menú de ejemplo: se sustituye por el vuestro */
   {d:"Pan de masa madre y aceite de la Serra", t:"Mantequilla de cabra ahumada.", a:"Gluten, lácteos"},
   {d:"Tomate de la huerta, almendra y albahaca", t:"Producto de L'Horta Nord.", a:"Frutos secos"},
@@ -288,7 +289,7 @@ document.addEventListener("keydown", e => {
 });
 $("#replay").addEventListener("click", play);
 
-/* Confirmación: llega por email y queda guardada en el panel de Formspree */
+/* Confirmación: se guarda en la hoja de Google y se ve en buaaa.es/admin */
 $("#rsvp").addEventListener("submit", async e => {
   e.preventDefault();
   const err = $("#err"), btn = $("#send");
@@ -306,16 +307,17 @@ $("#rsvp").addEventListener("submit", async e => {
   try {
     const r = await fetch(FORM, {
       method: "POST",
-      headers: { "Accept": "application/json", "Content-Type": "application/json" },
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({
         nombre: who,
         viene: go === "si" ? "Sí" : "No",
         contacto: contact || "-",
         alergias: notes || "Ninguna",
-        _subject: (go === "si" ? "✔ Confirma: " : "✘ No viene: ") + who
+        web: $("#f-web").value
       })
     });
-    if (!r.ok) throw new Error(r.status);
+    const j = await r.json();
+    if (!j.ok) throw new Error("rechazado");
     $("#rsvp").hidden = true;
     $("#thanks").hidden = false;
     $("#thanks-t").textContent = go === "si" ? "Hecho. Te esperamos el sábado 19 a las 20:00." : "Gracias por contestar. Te guardamos para la próxima.";

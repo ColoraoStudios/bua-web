@@ -4,5 +4,7 @@ Web de BUA, estudio creativo.
 
 - `index.html`: portada (de momento, "próximamente").
 - `invitacion/index.html`: invitación a la cena de inauguración (`https://buaaa.es/invitacion`).
+- `admin/index.html`: panel con las confirmaciones (`https://buaaa.es/admin`), protegido con contraseña.
+- `apps-script.gs`: código de la hoja de Google que guarda las confirmaciones. La contraseña real vive solo en la hoja, nunca aquí.
 
-En `invitacion/index.html`, al final, están los ajustes: número de WhatsApp, menú y frases.
+La dirección de la hoja (`FORM`, termina en `/exec`) va en `invitacion/index.html` y en `admin/index.html`.
