@@ -9,18 +9,18 @@
 <meta property="og:description" content="Una invitación de BUA.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: íntima, misteriosa, juguetona; frases enormes que te hablan a ti.
    IDEA: una nota escrita a mano que alguien te deja; el logo de BUA es la firma.
    PICTURE: el logo dibujado a mano, relleno de los colores de BUA en movimiento.
-   COLOUR y TYPE: fondo blanco siempre; texto en negro; azul, rojo y beige solo en el logo y el botón. todo en máquina de escribir, como el "Estudio creativo" del logo.
+   COLOUR y TYPE: fondo blanco siempre; texto en negro; azul, rojo y beige solo en el logo y el botón. titulares en Pragmatica en mayúsculas (si no está, Helvetica/Arimo), textos en máquina de escribir.
    LAYOUT: intro y frases a pantalla completa; después una sola columna tranquila. */
 :root{color-scheme:light;
   /* PALETA BUA: azul, rojo y beige */
   --c1:#272774;--c2:#af1518;--c3:#f0e7d4;
   --bg:#fff;--ink:#000;--soft:rgba(0,0,0,.56);--line:rgba(0,0,0,.14);
-  --big:"Special Elite","Courier Prime","Courier New",monospace;--mono:"Courier Prime","Courier New",monospace}
+  --big:"Pragmatica","Helvetica Neue",Helvetica,"Arimo",Arial,sans-serif;--mono:"Courier Prime","Courier New",monospace}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:17px/1.6 var(--mono);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -45,7 +45,7 @@ body{font:17px/1.6 var(--mono);overflow-x:clip;-webkit-font-smoothing:antialiase
 
 <style>
 #story{cursor:pointer;place-items:center;padding:max(8vw,28px);text-align:center}
-.phrase{margin:0;font-family:var(--big);font-weight:400;font-size:clamp(17px,4.4vw,26px);line-height:1.4;letter-spacing:0;text-wrap:balance;max-width:24ch;color:var(--ink)}
+.phrase{margin:0;font-family:var(--big);font-weight:400;font-size:clamp(16px,4.2vw,24px);line-height:1.35;letter-spacing:.04em;text-transform:uppercase;text-wrap:balance;max-width:22ch;color:var(--ink)}
 .phrase .rest{visibility:hidden}
 .caret{display:inline-block;width:.55em;height:1.05em;margin:0 -.55em -.15em 0;background:var(--ink);animation:blink 1s steps(1,end) infinite}
 .caret.busy{animation:none}
@@ -72,10 +72,10 @@ main.show{opacity:1}
 .top{display:flex;justify-content:space-between;align-items:center;padding:20px max(6vw,20px);max-width:760px;margin:0 auto}
 .top .logo{width:96px;background:var(--c1)}
 .replay{background:none;border:0;font:14px var(--mono);color:var(--soft);cursor:pointer;padding:12px 0;text-decoration:underline;text-underline-offset:3px}
-h2{font-family:var(--big);font-weight:400;font-size:clamp(24px,5vw,32px);line-height:1;letter-spacing:-.02em;margin:0 0 28px}
+h2{font-family:var(--big);font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(24px,5vw,32px);line-height:1;letter-spacing:-.02em;margin:0 0 28px}
 .mono{font-family:var(--mono)}
 .when{font-family:var(--mono);font-size:16px;color:var(--soft);margin:0 0 6px}
-.lead{font-family:var(--big);font-weight:400;font-size:clamp(20px,4.4vw,26px);line-height:1.2;margin:0 0 8px;text-wrap:balance}
+.lead{font-family:var(--big);font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(20px,4.4vw,26px);line-height:1.2;margin:0 0 8px;text-wrap:balance}
 .sample{font:13px var(--mono);color:var(--soft);margin:0 0 22px}
 hr{border:0;border-top:1.5px solid var(--line);margin:0 max(6vw,20px)}
 </style>
@@ -96,7 +96,7 @@ hr{border:0;border-top:1.5px solid var(--line);margin:0 max(6vw,20px)}
 .menu{list-style:none;margin:0;padding:0}
 .menu li{padding:18px 0;border-bottom:1.5px solid var(--line)}
 .menu li:first-child{border-top:1.5px solid var(--line)}
-.dish{font-family:var(--big);font-size:18px;line-height:1.25;margin:0 0 4px}
+.dish{font-family:var(--big);text-transform:uppercase;letter-spacing:.03em;font-size:18px;line-height:1.25;margin:0 0 4px}
 .desc{margin:0;color:var(--soft)}
 .al{font:13px var(--mono);margin:8px 0 0;color:var(--soft)}
 .note{font:15px var(--mono);margin:22px 0 0;padding:14px 16px;border:1.5px dashed var(--line)}
@@ -120,7 +120,7 @@ textarea{min-height:96px;resize:vertical}
 .choice span{display:inline-block;padding:12px 20px;border:1.5px solid var(--ink);border-radius:99px;font-weight:700;min-height:44px}
 .choice input:checked+span{background:var(--ink);color:#fff}
 .choice input:focus-visible+span{outline:3px solid var(--c2);outline-offset:3px}
-.go{border:0;cursor:pointer;color:#fff;font:19px var(--big);padding:18px 22px;border-radius:3px;min-height:56px;letter-spacing:-.01em}
+.go{border:0;cursor:pointer;color:#fff;font:17px var(--big);text-transform:uppercase;letter-spacing:.06em;padding:18px 22px;border-radius:3px;min-height:56px;letter-spacing:-.01em}
 .err{color:var(--c2);font:15px var(--mono);margin:0}
 .done{font-family:var(--big);font-size:20px;margin:0}
 .fine{font:14px var(--mono);color:var(--soft);margin:0}
@@ -145,7 +145,7 @@ textarea{min-height:96px;resize:vertical}
 
 <style>
 .idea p{margin:0 0 18px;max-width:62ch}
-.idea .free{font-family:var(--big);font-size:clamp(19px,4vw,24px);line-height:1.2;margin-top:28px}
+.idea .free{font-family:var(--big);text-transform:uppercase;letter-spacing:.03em;font-size:clamp(19px,4vw,24px);line-height:1.2;margin-top:28px}
 footer{padding:48px max(6vw,20px) 64px;text-align:center}
 footer .logo{width:150px;margin:0 auto 10px}
 </style>
