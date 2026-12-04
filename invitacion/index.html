@@ -135,11 +135,12 @@ textarea{min-height:96px;resize:vertical}
           <label><input type="radio" name="go" value="no"><span>Esta vez no puedo</span></label>
         </div>
       </div>
+      <label>Tu email o teléfono<input type="text" id="f-contact" autocomplete="email" placeholder="Para enviarte la ubicación"></label>
       <label>Alergias, intolerancias o algo que debamos saber<textarea id="f-notes" placeholder="Nada / sin gluten / vegetariana…"></textarea></label>
       <p class="err" id="err" role="alert" hidden></p>
-      <button class="go paint" type="submit">Confirmar asistencia</button>
-      <p class="fine">Se abrirá WhatsApp con tu respuesta ya escrita. Solo tienes que enviarla.</p>
+      <button class="go paint" type="submit" id="send">Confirmar asistencia</button>
     </form>
+    <div id="thanks" hidden role="status"><p class="done" id="thanks-t"></p><p class="fine" id="thanks-s" style="margin-top:10px"></p></div>
   </section>
   <hr>
 
@@ -167,7 +168,7 @@ footer .logo{width:150px;margin:0 auto 10px}
 <script>
 {
 /* ====== AJUSTES ====== */
-const WHATSAPP = "34663227066"; /* vuestro número con prefijo, sin espacios ni +, p. ej. "34600111222" */
+const FORM = ""; /* dirección del formulario de Formspree, p. ej. "https://formspree.io/f/abcdwxyz" */
 const MENU = [ /* menú de ejemplo: se sustituye por el vuestro */
   {d:"Pan de masa madre y aceite de la Serra", t:"Mantequilla de cabra ahumada.", a:"Gluten, lácteos"},
   {d:"Tomate de la huerta, almendra y albahaca", t:"Producto de L'Horta Nord.", a:"Frutos secos"},
@@ -287,21 +288,42 @@ document.addEventListener("keydown", e => {
 });
 $("#replay").addEventListener("click", play);
 
-/* Confirmación por WhatsApp */
-$("#rsvp").addEventListener("submit", e => {
+/* Confirmación: llega por email y queda guardada en el panel de Formspree */
+$("#rsvp").addEventListener("submit", async e => {
   e.preventDefault();
-  const err = $("#err");
+  const err = $("#err"), btn = $("#send");
   const who = $("#f-name").value.trim();
   const go = (document.querySelector("input[name=go]:checked") || {}).value;
+  const contact = $("#f-contact").value.trim();
   const notes = $("#f-notes").value.trim();
+  const fail = (m, el) => { err.textContent = m; err.hidden = false; if (el) el.focus(); };
   err.hidden = true;
-  if (!who) { err.textContent = "Escribe tu nombre para que sepamos quién eres."; err.hidden = false; $("#f-name").focus(); return; }
-  if (!go) { err.textContent = "Dinos si vienes o no."; err.hidden = false; return; }
-  const msg = go === "si"
-    ? `Hola BUA, soy ${who}. Confirmo mi plaza para la cena del sábado 19 de diciembre a las 20:00.` + (notes ? ` Alergias o notas: ${notes}.` : " Sin alergias.")
-    : `Hola BUA, soy ${who}. Esta vez no puedo ir a la cena del 19 de diciembre, ¡gracias por pensar en mí!`;
-  if (!WHATSAPP) { err.textContent = "Falta añadir el número de WhatsApp de BUA a la página."; err.hidden = false; return; }
-  location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  if (!who) return fail("Escribe tu nombre para que sepamos quién eres.", $("#f-name"));
+  if (!go) return fail("Dinos si vienes o no.");
+  if (go === "si" && !contact) return fail("Déjanos un email o teléfono para enviarte la ubicación.", $("#f-contact"));
+  if (!FORM) return fail("Las confirmaciones aún no están conectadas. Vuelve a intentarlo en un rato.");
+  btn.disabled = true; btn.textContent = "Enviando…";
+  try {
+    const r = await fetch(FORM, {
+      method: "POST",
+      headers: { "Accept": "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify({
+        nombre: who,
+        viene: go === "si" ? "Sí" : "No",
+        contacto: contact || "-",
+        alergias: notes || "Ninguna",
+        _subject: (go === "si" ? "✔ Confirma: " : "✘ No viene: ") + who
+      })
+    });
+    if (!r.ok) throw new Error(r.status);
+    $("#rsvp").hidden = true;
+    $("#thanks").hidden = false;
+    $("#thanks-t").textContent = go === "si" ? "Hecho. Te esperamos el sábado 19 a las 20:00." : "Gracias por contestar. Te guardamos para la próxima.";
+    $("#thanks-s").textContent = go === "si" ? "Te escribiremos con la ubicación unos días antes." : "";
+  } catch (x) {
+    btn.disabled = false; btn.textContent = "Confirmar asistencia";
+    fail("No se ha podido enviar. Revisa la conexión e inténtalo otra vez.");
+  }
 });
 
 if (reduce) { intro.classList.add("gone"); startStory(); } else play();
