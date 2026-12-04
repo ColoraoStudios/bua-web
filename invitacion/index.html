@@ -45,17 +45,21 @@ body{font:17px/1.6 var(--mono);overflow-x:clip;-webkit-font-smoothing:antialiase
 
 <style>
 #story{cursor:pointer;place-items:center;padding:max(8vw,28px);text-align:center}
-.phrase{margin:0;font-family:var(--big);font-weight:400;font-size:clamp(17px,4.4vw,26px);line-height:1.4;letter-spacing:0;text-wrap:balance;max-width:24ch;color:var(--ink);opacity:0;transform:translateY(18px);transition:opacity .45s ease,transform .45s ease}
-.phrase.on{opacity:1;transform:none}
-.phrase.long{max-width:24ch}
+.phrase{margin:0;font-family:var(--big);font-weight:400;font-size:clamp(17px,4.4vw,26px);line-height:1.4;letter-spacing:0;text-wrap:balance;max-width:24ch;color:var(--ink)}
+.phrase .rest{visibility:hidden}
+.caret{display:inline-block;width:.55em;height:1.05em;margin:0 -.55em -.15em 0;background:var(--ink);animation:blink 1s steps(1,end) infinite}
+.caret.busy{animation:none}
+@keyframes blink{50%{opacity:0}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 .skip{position:fixed;right:max(4vw,14px);bottom:max(4vw,14px);background:none;border:0;font:15px var(--mono);color:var(--soft);padding:12px;cursor:pointer;z-index:11}
 .bar{position:fixed;left:0;bottom:0;height:3px;background:var(--ink);width:0;transition:width .4s ease;z-index:11}
 .inlogo{display:block;width:min(46vw,260px);background:var(--c1);animation:tint 1.5s steps(1,end) infinite}
 .hint{position:fixed;left:max(4vw,14px);bottom:max(4vw,14px);font:13px var(--mono);color:var(--soft);padding:12px 0;z-index:11}
 </style>
-<div class="stage gone" id="story" role="region" aria-label="Invitación" aria-live="polite">
-  <p class="phrase" id="phrase"></p>
+<div class="stage gone" id="story" role="region" aria-label="Invitación">
+  <p class="phrase" id="phrase" aria-hidden="true"></p>
+  <p class="sr" id="said" aria-live="polite"></p>
 </div>
 <button class="skip" id="skip" hidden>Saltar</button>
 <span class="hint" id="hint" hidden>Toca para avanzar</span>
@@ -83,7 +87,7 @@ hr{border:0;border-top:1.5px solid var(--line);margin:0 max(6vw,20px)}
 
   <section class="band" aria-labelledby="t-cita">
     <p class="when">Sábado 19 de diciembre · 20:00 h</p>
-    <p class="lead" id="t-cita"><span id="lead">Cena privada con chef de autor.</span></p>
+    <p class="lead" id="t-cita">Te esperamos en una cena privada con chef de autor.</p>
     <p class="mono" style="margin:0;color:var(--soft)">El lugar os lo contamos al confirmar.</p>
   </section>
   <hr>
@@ -173,14 +177,14 @@ const MENU = [ /* menú de ejemplo: se sustituye por el vuestro */
 const PHRASES = [
   {t:"BUA."},
   {t:"¿Esto qué es?"},
-  {t:"{N}te invitamos a una cena privada.", long:1},
+  {t:"Te invitamos a una cena privada."},
   {t:"Con chef de autor."},
   {t:"Sábado 19 de diciembre."},
   {t:"A las 20:00 h."},
-  {t:"Si has recibido esta invitación…", long:1},
-  {t:"…es porque creemos que tienes algo que ofrecer al mundo.", long:1},
-  {t:"Y la persona que se siente a tu lado, también.", long:1},
-  {t:"Atrévete a salir de tu zona de confort.", long:1},
+  {t:"Si has recibido esta invitación…"},
+  {t:"…es porque creemos que tienes algo que ofrecer al mundo."},
+  {t:"Y la persona que se siente a tu lado, también."},
+  {t:"Atrévete a salir de tu zona de confort."},
   {t:"Confía en nosotros."},
   {t:"", logo:1},
   {t:"¿Quiénes somos?"},
@@ -192,38 +196,50 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* Nombre del invitado: buaaa.es/invitacion?para=Laura  (o #Laura) */
-let name = "";
-try { name = new URLSearchParams(location.search).get("para") || ""; } catch(e) {}
-if (!name && location.hash.length > 1) name = decodeURIComponent(location.hash.slice(1)).replace(/[-_]+/g, " ");
-name = name.trim().slice(0, 40);
-if (name) name = name.charAt(0).toUpperCase() + name.slice(1);
-
-if (name) $("#lead").textContent = name + ", te esperamos en una cena privada con chef de autor.";
-$("#f-name").value = name;
 $("#menu").innerHTML = MENU.map(m => `<li><p class="dish">${esc(m.d)}</p>${m.t ? `<p class="desc">${esc(m.t)}</p>` : ""}${m.a ? `<p class="al">Alérgenos: ${esc(m.a)}</p>` : ""}</li>`).join("");
 
 const intro = $("#intro"), story = $("#story"), ph = $("#phrase"), main = $("#main");
 const skip = $("#skip"), hint = $("#hint"), bar = $("#bar");
 let i = -1, timer = 0, running = false;
 
-const textOf = p => p.t.replace("{N}", name ? name + ", " : "");
-const holdFor = s => Math.min(5200, 1300 + s.split(/\s+/).length * 330);
+const holdFor = t => Math.min(4200, 1100 + t.split(/\s+/).length * 260);
+const TYPE = 55, ERASE = 22;
+let run = 0;
+const wait = ms => new Promise(r => { timer = setTimeout(r, ms); });
 
-function show(n) {
+function paint(full, k, busy) {
+  ph.innerHTML = esc(full.slice(0, k)) + `<span class="caret${busy ? " busy" : ""}"></span><span class="rest">${esc(full.slice(k))}</span>`;
+}
+
+async function show(n) {
   clearTimeout(timer);
+  const me = ++run;
   if (n >= PHRASES.length) return finish();
   i = n;
   const p = PHRASES[n];
-  ph.classList.remove("on");
-  setTimeout(() => {
-    if (p.logo) { ph.innerHTML = '<span class="logo inlogo" role="img" aria-label="BUA"></span>'; }
-    else ph.textContent = textOf(p);
-    ph.className = "phrase" + (p.long ? " long" : "");
-    requestAnimationFrame(() => ph.classList.add("on"));
-    bar.style.width = ((n + 1) / PHRASES.length * 100) + "%";
-    timer = setTimeout(() => show(n + 1), (p.logo ? 2200 : holdFor(ph.textContent)) + 450);
-  }, n === 0 ? 0 : 420);
+  bar.style.width = ((n + 1) / PHRASES.length * 100) + "%";
+  if (p.logo) {
+    $("#said").textContent = "BUA";
+    ph.innerHTML = '<span class="logo inlogo"></span>';
+    await wait(2400); if (me !== run) return;
+    ph.innerHTML = ""; await wait(400); if (me !== run) return;
+    return show(n + 1);
+  }
+  const full = p.t;
+  $("#said").textContent = full;
+  for (let k = 0; k <= full.length; k++) {
+    paint(full, k, true);
+    await wait(/[.,?…]/.test(full[k - 1] || "") ? TYPE * 4 : TYPE); if (me !== run) return;
+  }
+  paint(full, full.length, false);
+  await wait(holdFor(full)); if (me !== run) return;
+  for (let k = full.length; k >= 0; k--) {
+    paint(full, k, true);
+    await wait(ERASE); if (me !== run) return;
+  }
+  paint("", 0, false);
+  await wait(350); if (me !== run) return;
+  show(n + 1);
 }
 
 function startStory() {
@@ -236,8 +252,9 @@ function startStory() {
 function finish() {
   if (!running) return;
   running = false;
+  run++;
   clearTimeout(timer);
-  ph.classList.remove("on");
+  ph.innerHTML = "";
   skip.hidden = hint.hidden = bar.hidden = true;
   setTimeout(() => {
     story.classList.add("gone");
