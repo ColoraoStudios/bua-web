@@ -99,12 +99,14 @@ hr{border:0;border-top:1.5px solid var(--line);margin:0 max(6vw,20px)}
 .menu li:first-child{border-top:1.5px solid var(--line)}
 .dish{font-family:var(--big);text-transform:uppercase;letter-spacing:.03em;font-size:18px;line-height:1.25;margin:0 0 4px}
 .desc{margin:0;color:var(--soft)}
-.al{font:13px var(--mono);margin:8px 0 0;color:var(--soft)}
+.course{font:13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:0 0 6px}
+.intro{margin:0 0 26px;max-width:52ch}
 .note{font:15px var(--mono);margin:22px 0 0;padding:14px 16px;border:1.5px dashed var(--line)}
 </style>
   <section class="band" aria-labelledby="t-menu">
-    <h2 id="t-menu">El menú</h2>
-    <p class="sample">Menú de ejemplo, a la espera del vuestro.</p>
+    <h2 id="t-menu">BUA · La cena</h2>
+    <p class="when" style="margin:-16px 0 18px">19.12.26</p>
+    <p class="intro">Un menú inspirado en el producto de proximidad, los sabores de temporada y el respeto por la materia prima.</p>
     <ul class="menu" id="menu"></ul>
     <p class="note">¿Alguna alergia o intolerancia? Cuéntanoslo al confirmar y el chef lo tendrá en cuenta.</p>
   </section>
@@ -179,11 +181,11 @@ footer .logo{width:150px;margin:0 auto 10px}
 {
 /* ====== AJUSTES ====== */
 const FORM = "https://script.google.com/macros/s/AKfycbxt1siSH8VfN4pMxTAZy0dJC4YyVRCy418EHrKKAbKJotHcjAc5xo9M7aZ463kLcDdD/exec"; /* dirección de la aplicación web de Google (Apps Script), termina en /exec */
-const MENU = [ /* menú de ejemplo: se sustituye por el vuestro */
-  {d:"Pan de masa madre y aceite de la Serra", t:"Mantequilla de cabra ahumada.", a:"Gluten, lácteos"},
-  {d:"Tomate de la huerta, almendra y albahaca", t:"Producto de L'Horta Nord.", a:"Frutos secos"},
-  {d:"Arroz meloso de temporada", t:"Setas y alcachofa.", a:""},
-  {d:"Naranja, chocolate y aceite", t:"Postre del chef.", a:"Lácteos, soja"}
+const MENU = [
+  {k:"Para romper el hielo", d:"Mesa de aperitivos y cócteles", t:"De pie y sin sitios asignados, para que os vayáis conociendo antes de sentarnos."},
+  {k:"Entrante", d:"Crema de verduras de la huerta asadas", t:"Con croutons de pan tostado y cebollino fresco."},
+  {k:"Principal", d:"Filete de lubina madurada", t:"Acompañado de ensalada fresca de temporada y aceite de verdes."},
+  {k:"Postre", d:"Crumble de manzana flambeada", t:""}
 ];
 const PHRASES = [
   {t:"BUA."},
@@ -208,7 +210,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-$("#menu").innerHTML = MENU.map(m => `<li><p class="dish">${esc(m.d)}</p>${m.t ? `<p class="desc">${esc(m.t)}</p>` : ""}${m.a ? `<p class="al">Alérgenos: ${esc(m.a)}</p>` : ""}</li>`).join("");
+$("#menu").innerHTML = MENU.map(m => `<li><p class="course">${esc(m.k)}</p><p class="dish">${esc(m.d)}</p>${m.t ? `<p class="desc">${esc(m.t)}</p>` : ""}</li>`).join("");
 
 const intro = $("#intro"), story = $("#story"), ph = $("#phrase"), main = $("#main");
 const skip = $("#skip"), hint = $("#hint"), bar = $("#bar");
