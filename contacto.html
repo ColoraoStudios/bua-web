@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto · BUA</title>
+<meta name="claude:search" content="Web de un estudio creativo de eventos con entrada animada que escribe frases, y páginas de servicios, eventos, quiénes somos y contacto. Fondo blanco, texto negro en máquina de escribir, titulares en mayúsculas y logo azul. Sitio corporativo o portfolio de agencia de eventos.">
+<meta name="description" content="BUA es un estudio creativo de Valencia que crea y produce eventos, cenas y experiencias.">
+<meta property="og:title" content="Contacto · BUA">
+<meta property="og:description" content="BUA es un estudio creativo de Valencia que crea y produce eventos, cenas y experiencias.">
+<meta property="og:image" content="https://buaaa.es/img/servilletero.jpg">
+<link rel="icon" href="img/logo-azul.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/logo.css">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<header class="top">
+  <div class="dentro">
+    <a href="index.html" aria-label="BUA, inicio"><span class="logo" role="img" aria-label="BUA"></span></a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="nav" id="menu">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="eventos.html">Eventos</a></li>
+      <li><a href="quienes-somos.html">Quiénes somos</a></li>
+      <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+    </ul>
+  </div>
+</header>
+<main>
+<section class="band">
+  <p class="when">Contacto y colaboraciones</p>
+  <h1>Hablemos</h1>
+  <div class="dos arriba" style="margin-top:20px">
+    <form id="formulario" novalidate>
+      <label>Tu nombre<input type="text" id="f-nombre" autocomplete="name" required></label>
+      <div class="lbl" role="radiogroup" aria-label="¿Qué te interesa?">¿Qué te interesa?
+        <div class="choice">
+          <label><input type="radio" name="tipo" value="Organizar un evento" checked><span>Organizar un evento</span></label>
+          <label><input type="radio" name="tipo" value="Colaborar como marca"><span>Colaborar como marca</span></label>
+          <label><input type="radio" name="tipo" value="Otra cosa"><span>Otra cosa</span></label>
+        </div>
+      </div>
+      <label>Tu email<input type="email" id="f-email" autocomplete="email" required></label>
+      <label>Cuéntanos<textarea id="f-mensaje" required></textarea></label>
+      <p class="err" id="err" role="alert" hidden></p>
+      <div><button class="go" type="submit">Enviar</button></div>
+    </form>
+    <div>
+      <p class="lead soft">¿Tienes un evento en mente o una marca que quiere estar en la próxima cena? Escríbenos y te contestamos enseguida.</p>
+      <ul class="datos">
+        <li><span>Email</span><a href="mailto:somos.bua@gmail.com">somos.bua@gmail.com</a></li>
+        <li><span>Dónde</span>Valencia</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<script>
+{const f=document.getElementById('formulario'),err=document.getElementById('err');
+ f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=document.getElementById('f-nombre').value.trim(),m=document.getElementById('f-email').value.trim(),t=document.getElementById('f-mensaje').value.trim();
+  const tipo=f.querySelector('input[name=tipo]:checked').value;
+  let msg='';
+  if(!n||!m||!t)msg='Rellena tu nombre, tu email y el mensaje.';
+  else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m))msg='Revisa el email, parece que no está bien.';
+  if(msg){err.textContent=msg;err.hidden=false;return;}
+  err.hidden=true;
+  location.href='mailto:somos.bua@gmail.com?subject='+encodeURIComponent('Web BUA · '+tipo+' · '+n)+'&body='+encodeURIComponent(t+'\n\n'+n+' · '+m);
+ });
+ f.addEventListener('input',()=>{err.hidden=true});}
+</script>
+</main>
+<footer>
+  <div class="dentro">
+    <span class="logo" role="img" aria-label="BUA"></span>
+    <p class="fine">Estudio creativo · Valencia</p>
+    <p class="fine"><a href="mailto:somos.bua@gmail.com">somos.bua@gmail.com</a></p>
+  </div>
+</footer>
+<script>
+{const b=document.querySelector('.boton-menu'),m=document.getElementById('menu');
+ b.addEventListener('click',()=>{const a=m.classList.toggle('abierto');b.setAttribute('aria-expanded',a);b.textContent=a?'Cerrar':'Menú';});}
+</script>
+
+</body>
+</html>
