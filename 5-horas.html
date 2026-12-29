@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 horas a la semana · BUA</title>
+<meta name="claude:search" content="Web de un estudio creativo de eventos con entrada animada que escribe frases, y páginas de servicios, eventos, quiénes somos y contacto. Fondo blanco, texto negro en máquina de escribir, titulares en mayúsculas y logo azul. Sitio corporativo o portfolio de agencia de eventos.">
+<meta name="description" content="BUA es un estudio creativo de Valencia que crea y produce eventos, cenas y experiencias.">
+<meta property="og:title" content="5 horas a la semana · BUA">
+<meta property="og:description" content="BUA es un estudio creativo de Valencia que crea y produce eventos, cenas y experiencias.">
+<meta property="og:image" content="https://buaaa.es/img/servilletero.jpg">
+<link rel="icon" href="img/logo-azul.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/logo.css">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<header class="top">
+  <div class="dentro">
+    <a href="index.html" aria-label="BUA, inicio"><span class="logo" role="img" aria-label="BUA"></span></a>
+    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="nav" id="menu">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="eventos.html">Eventos</a></li>
+      <li><a href="quienes-somos.html">Quiénes somos</a></li>
+      <li><a href="5-horas.html" aria-current="page">5 horas</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </div>
+</header>
+<main>
+<section class="band">
+  <p class="when">5 horas a la semana</p>
+  <h1>Cinco horas a la semana para proyectos que no pueden pagarnos</h1>
+  <div class="dos arriba">
+    <p class="lead">Cada semana reservamos cinco horas para trabajar gratis con ONG, asociaciones y proyectos sin ánimo de lucro.</p>
+    <p class="lead soft">Con las mismas ganas y el mismo cuidado que cualquier otro encargo. Porque las cosas que hacen decir ¡BUAAAA! también pueden cambiar algo.</p>
+  </div>
+</section>
+<section class="band pegada">
+  <div class="contador" aria-label="5 horas cada semana"><span class="cifra">5</span><span class="unidad">horas<br>cada semana</span></div>
+</section>
+<hr>
+
+<section class="band">
+  <div class="titulo-lado">
+    <h2>Qué podemos hacer</h2>
+    <div class="cuatro" style="grid-template-columns:repeat(2,1fr)">
+    <div><p class="num">01</p><h3>Un evento solidario</h3><p>Una cena, una fiesta o un mercadillo para recaudar fondos o dar a conocer vuestra causa.</p></div>
+    <div><p class="num">02</p><h3>La idea de una campaña</h3><p>El concepto, el nombre y la imagen para contar lo que hacéis.</p></div>
+    <div><p class="num">03</p><h3>La producción de un acto</h3><p>El diseño del espacio, la mesa, la papelería y la coordinación del día.</p></div>
+    <div><p class="num">04</p><h3>Contenido y conexiones</h3><p>Foto, vídeo y nuestra red de creativos de Valencia para llegar a más gente.</p></div>
+    </div>
+  </div>
+</section>
+<hr>
+
+<section class="band">
+  <div class="dos arriba">
+    <div>
+      <h2>Cómo funciona</h2>
+      <ul class="lista">
+        <li><h3>Nos escribís</h3><p>Contadnos quiénes sois, qué hacéis y qué necesitáis.</p></li>
+        <li><h3>Elegimos</h3><p>Cada trimestre elegimos los proyectos según las horas que quedan y dónde podemos aportar más.</p></li>
+        <li><h3>Lo hacemos</h3><p>Cinco horas a la semana hasta terminarlo, con un calendario claro desde el principio.</p></li>
+        <li><h3>Lo contamos</h3><p>Si os parece bien, lo compartimos para que vuestra causa llegue a más gente.</p></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Para quién</h2>
+      <p class="soft">ONG, asociaciones, fundaciones, colectivos culturales y proyectos de barrio sin ánimo de lucro, sobre todo de Valencia.</p>
+      <p class="soft">No hace falta que tengáis nada preparado. Solo una causa y ganas.</p>
+      <p class="when" style="margin-top:36px">Proyectos</p>
+      <p class="soft">Las 5 horas empiezan en enero de 2027. El primer hueco está libre.</p>
+    </div>
+  </div>
+</section>
+<hr>
+
+<section class="band">
+  <h2>¿Tenéis un proyecto?</h2>
+  <div class="dos arriba" style="margin-top:20px">
+    <form id="formulario" novalidate>
+      <label>Tu nombre<input type="text" id="f-nombre" autocomplete="name" required></label>
+      <label>Entidad o proyecto<input type="text" id="f-entidad" autocomplete="organization" required></label>
+      <label>Tu email<input type="email" id="f-email" autocomplete="email" required></label>
+      <label>Qué hacéis y qué necesitáis<textarea id="f-mensaje" required></textarea></label>
+      <p class="err" id="err" role="alert" hidden></p>
+      <div><button class="go" type="submit">Enviar</button></div>
+    </form>
+    <p class="lead soft">Leemos todos los mensajes y os contestamos aunque esta vez no podamos entrar.</p>
+  </div>
+</section>
+<script>
+{const f=document.getElementById('formulario'),err=document.getElementById('err');
+ f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const n=v('f-nombre'),o=v('f-entidad'),m=v('f-email'),t=v('f-mensaje');
+  let msg='';
+  if(!n||!o||!m||!t)msg='Rellena todos los campos, por favor.';
+  else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m))msg='Revisa el email, parece que no está bien.';
+  if(msg){err.textContent=msg;err.hidden=false;return;}
+  err.hidden=true;
+  location.href='mailto:somos.bua@gmail.com?subject='+encodeURIComponent('5 horas · '+o)+'&body='+encodeURIComponent(t+'\n\n'+n+' · '+o+' · '+m);
+ });
+ f.addEventListener('input',()=>{err.hidden=true});}
+</script>
+</main>
+<footer>
+  <div class="dentro">
+    <span class="logo" role="img" aria-label="BUA"></span>
+    <p class="fine">Estudio creativo · Valencia</p>
+    <p class="fine"><a href="mailto:somos.bua@gmail.com">somos.bua@gmail.com</a></p>
+  </div>
+</footer>
+<script>
+{const b=document.querySelector('.boton-menu'),m=document.getElementById('menu');
+ b.addEventListener('click',()=>{const a=m.classList.toggle('abierto');b.setAttribute('aria-expanded',a);b.textContent=a?'Cerrar':'Menú';});}
+</script>
+
+</body>
+</html>

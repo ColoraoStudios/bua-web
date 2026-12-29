@@ -133,3 +133,6 @@ footer .logo{width:120px}
   .cuatro{grid-template-columns:1fr}
 }
 .hueco-foto{aspect-ratio:3/2;display:grid;place-items:center;background:#f2f2f2;color:var(--soft);font:15px var(--mono)}
+.contador{display:flex;align-items:flex-end;gap:24px;color:var(--azul);border-top:2px solid var(--azul);border-bottom:2px solid var(--azul);padding:28px 0}
+.contador .cifra{font:700 clamp(140px,26vw,360px)/.8 var(--big);letter-spacing:-.06em}
+.contador .unidad{font:700 clamp(22px,3vw,40px)/1 var(--big);text-transform:uppercase;letter-spacing:-.02em;padding-bottom:12px}
